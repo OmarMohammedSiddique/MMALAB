@@ -1,0 +1,296 @@
+:root {
+    --primary-bg: #f3f4f6;
+    --player-bg: #ffffff;
+    --player-border: #e5e7eb;
+    --text-primary: #111827;
+    --text-muted: #6b7280;
+    --accent-color: #111827;
+    --accent-hover: #374151;
+    --accent-active: #000000;
+    --slider-bg: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Hide the old background animation for a simple clean look */
+.background-animation {
+    display: none;
+}
+
+/* Minimalist Player Container */
+.player-container {
+    width: 340px;
+    padding: 2rem;
+    background: var(--player-bg);
+    border: 1px solid var(--player-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+/* Header */
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.menu-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Album Art */
+.album-art-container {
+    display: flex;
+    justify-content: center;
+    margin: 0.5rem 0;
+}
+
+/* Simple soft rounded square instead of spinning disk */
+.album-art {
+    width: 180px;
+    height: 180px;
+    border-radius: 16px;
+    background: #f9fafb;
+    border: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.album-art.playing {
+    transform: scale(1.02);
+}
+
+.album-icon {
+    font-size: 3rem;
+    color: #d1d5db;
+}
+
+/* Track Info */
+.track-info {
+    text-align: center;
+}
+
+.track-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.track-artist {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Progress Section */
+.progress-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Minimal Sliders */
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--slider-bg);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+    margin-top: -4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.1s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.slider::-moz-range-track {
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    border-radius: 2px;
+}
+
+.slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+}
+
+.progress-bar {
+    background: linear-gradient(to right, var(--accent-color) 0%, var(--slider-bg) 0%);
+}
+
+.volume-bar {
+    background: linear-gradient(to right, var(--text-primary) 100%, var(--slider-bg) 100%);
+}
+
+/* Controls */
+.control-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+.main-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.secondary-btn i {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    transition: color 0.1s;
+}
+
+.secondary-btn:hover i {
+    color: var(--text-primary);
+}
+
+.secondary-btn:active i {
+    color: var(--accent-color);
+}
+
+.primary-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s, background-color 0.1s;
+}
+
+.primary-btn i {
+    font-size: 1.75rem;
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+    transform: scale(1.02);
+}
+
+.primary-btn:active {
+    background: var(--accent-active);
+    transform: scale(0.98);
+}
+
+/* Bottom Controls */
+.bottom-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    padding: 0.75rem;
+    border-radius: 12px;
+    border: 1px solid #f3f4f6;
+}
+
+.small-btn i {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    transition: color 0.1s;
+}
+
+.small-btn:hover i {
+    color: var(--text-primary);
+}
+
+.small-btn.active i {
+    color: var(--accent-color);
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-grow: 1;
+    margin: 0 0.75rem;
+}
+
+.speed-btn {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-family: inherit;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    background: transparent;
+    transition: all 0.1s;
+}
+
+.speed-btn:hover {
+    background: #e5e7eb;
+    color: var(--text-primary);
+}

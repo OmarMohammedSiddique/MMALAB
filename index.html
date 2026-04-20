@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audio Interface</title>
+    <!-- Google Fonts for Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <meta
+      name="description"
+      content="Custom aesthetic audio player with programmatic HTML5 controls."
+    />
+  </head>
+  <body>
+    <div class="background-animation"></div>
+
+    <main class="player-container">
+      <!-- Audio Source -->
+      <audio
+        id="audio-element"
+        src="Michael Bublé - Feeling Good [Official 4K Remastered Music Video].mp3"
+        preload="metadata"
+      ></audio>
+
+      <header class="player-header">
+        <span class="now-playing">NOW PLAYING</span>
+        <button class="menu-btn" title="Options" id="options-btn">⋮</button>
+      </header>
+
+      <div class="album-art-container">
+        <div class="album-art" id="album-art">
+          <span class="album-icon">🎵</span>
+        </div>
+      </div>
+
+      <div class="track-info">
+        <h1 class="track-title" id="track-title">Feeling Good</h1>
+        <p class="track-artist">Michael Bublé</p>
+      </div>
+
+      <div class="progress-section">
+        <div class="time-display">
+          <span id="current-time">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+        <input
+          type="range"
+          class="slider progress-bar"
+          id="progress-bar"
+          value="0"
+          min="0"
+          max="100"
+          step="0.1"
+          aria-label="Audio progress"
+        />
+      </div>
+
+      <div class="main-controls">
+        <button
+          class="control-btn secondary-btn"
+          id="btn-skip-backward"
+          title="Skip backward 10s"
+        >
+          ⏮
+        </button>
+        <button
+          class="control-btn primary-btn active-state"
+          id="btn-play-pause"
+          title="Play/Pause"
+        >
+          <span id="play-pause-icon">▶</span>
+        </button>
+        <button
+          class="control-btn secondary-btn"
+          id="btn-skip-forward"
+          title="Skip forward 10s"
+        >
+          ⏭
+        </button>
+      </div>
+
+      <div class="bottom-controls">
+        <button class="control-btn small-btn" id="btn-loop" title="Toggle Loop">
+          🔁
+        </button>
+
+        <div class="volume-control">
+          <button
+            class="control-btn small-btn"
+            id="btn-mute"
+            title="Mute/Unmute"
+          >
+            <span id="volume-icon">🔊</span>
+          </button>
+          <input
+            type="range"
+            class="slider volume-bar"
+            id="volume-bar"
+            value="1"
+            min="0"
+            max="1"
+            step="0.01"
+            aria-label="Volume"
+          />
+        </div>
+
+        <button
+          class="control-btn small-btn speed-btn"
+          id="btn-speed"
+          title="Change Speed"
+        >
+          <span id="speed-label">1.0x</span>
+        </button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
